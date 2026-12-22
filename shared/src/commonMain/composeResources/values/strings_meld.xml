@@ -195,4 +195,20 @@
     <string name="meld_liked_order_report">Copy a report of the liked songs order</string>
     <!-- Translators: Description of the setting that copies a report of the liked songs order. -->
     <string name="meld_liked_order_report_description">For a bug report on the order of your liked songs. It holds positions and dates only: no song, artist or account.</string>
+    <!-- Translators: Title of the settings page where plugins are added. -->
+    <string name="meld_plugins">Plugins</string>
+    <!-- Translators: Description of the plugins settings page. -->
+    <string name="meld_plugins_overview">Add features from a GitHub link</string>
+    <!-- Translators: Title of the part of the page where a plugin is added. -->
+    <string name="meld_plugins_add">Add a plugin</string>
+    <!-- Translators: Label of the field for the address of a plugin on GitHub. -->
+    <string name="meld_plugins_link">GitHub link</string>
+    <!-- Translators: Shown below the field for a plugin's address. -->
+    <string name="meld_plugins_note">A plugin can add rows to Home and open its website. It cannot run code in Meld. To update one, add its link again.</string>
+    <!-- Translators: Asked before a plugin is added. %1$s is the plugin's GitHub repository, %2$s is a website. -->
+    <string name="meld_plugins_confirm">The plugin %1$s shows content from %2$s and opens that site inside Meld. Add it?</string>
+    <!-- Translators: Shown when the pasted link did not lead to a plugin. -->
+    <string name="meld_plugins_failed">No plugin could be loaded from this link.</string>
+    <!-- Translators: Removes a plugin. %1$s is its name. -->
+    <string name="meld_plugins_remove">Remove %1$s</string>
 </resources>

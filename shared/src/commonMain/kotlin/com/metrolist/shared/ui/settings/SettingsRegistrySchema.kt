@@ -66,6 +66,7 @@ enum class SettingsPageId {
     LISTEN_TOGETHER,
     EQUALIZER,
     SPOTIFY,
+    PLUGINS,
 }
 
 enum class SettingsChangeEffect {

@@ -172,4 +172,12 @@
     <string name="meld_auto_order_description">Trascina Brani che ti piacciono e le tue playlist nell'ordine in cui l'auto deve mostrarli. Le playlist nuove vanno in fondo.</string>
     <string name="meld_liked_order_report">Copia un rapporto sull'ordine dei brani che ti piacciono</string>
     <string name="meld_liked_order_report_description">Per segnalare un errore nell'ordine dei brani che ti piacciono. Contiene solo posizioni e date: nessun brano, artista o account.</string>
+    <string name="meld_plugins">Plugin</string>
+    <string name="meld_plugins_overview">Aggiungi funzioni da un link GitHub</string>
+    <string name="meld_plugins_add">Aggiungi un plugin</string>
+    <string name="meld_plugins_link">Link GitHub</string>
+    <string name="meld_plugins_note">Un plugin può aggiungere righe alla Home e aprire il suo sito. Non può eseguire codice in Meld. Per aggiornarlo, aggiungi di nuovo il link.</string>
+    <string name="meld_plugins_confirm">Il plugin %1$s mostra contenuti di %2$s e apre quel sito dentro Meld. Aggiungerlo?</string>
+    <string name="meld_plugins_failed">Nessun plugin caricato da questo link.</string>
+    <string name="meld_plugins_remove">Rimuovi %1$s</string>
 </resources>

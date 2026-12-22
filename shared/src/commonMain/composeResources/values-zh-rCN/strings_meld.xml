@@ -160,4 +160,12 @@
     <string name="meld_auto_order_description">将已点赞的歌曲和你的播放列表拖动到车机显示的顺序。新的播放列表会排在最后。</string>
     <string name="meld_liked_order_report">复制已点赞歌曲顺序的报告</string>
     <string name="meld_liked_order_report_description">用于反馈已点赞歌曲顺序的问题。报告只包含位置和日期：不含歌曲、艺人或账号。</string>
+    <string name="meld_plugins">插件</string>
+    <string name="meld_plugins_overview">通过 GitHub 链接添加功能</string>
+    <string name="meld_plugins_add">添加插件</string>
+    <string name="meld_plugins_link">GitHub 链接</string>
+    <string name="meld_plugins_note">插件可以在首页添加内容行并打开其网站，但不能在 Meld 中运行代码。要更新插件，请重新添加其链接。</string>
+    <string name="meld_plugins_confirm">插件 %1$s 会显示来自 %2$s 的内容，并在 Meld 中打开该网站。要添加吗？</string>
+    <string name="meld_plugins_failed">无法从此链接加载插件。</string>
+    <string name="meld_plugins_remove">移除 %1$s</string>
 </resources>

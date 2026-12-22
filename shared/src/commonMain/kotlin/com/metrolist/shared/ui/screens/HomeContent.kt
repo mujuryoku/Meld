@@ -77,6 +77,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.meld.plugins.pluginHomeRows
 import com.meld.spotify.ui.HomeExtras
 import com.meld.spotify.ui.spotifyHomeExtras
 import com.metrolist.shared.constants.CarouselItemCornerRadius
@@ -256,6 +257,7 @@ fun HomeContent(
         ) {
             extras.header(header)?.invoke(this, horizontalShelves)
             extras.items(this, isWide)
+            pluginHomeRows(isWide)
 
             renderHomeShelves(
                 shelves = effectiveShelves,

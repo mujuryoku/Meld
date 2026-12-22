@@ -5,9 +5,11 @@ import android.os.Looper
 import android.os.Handler
 import com.meld.android.local.AndroidLocalCoverFiles
 import com.meld.android.local.AndroidLocalFiles
+import com.meld.android.plugins.AndroidPluginWindow
 import com.meld.spotify.download.SongDownloads
 import com.meld.spotify.meldModule
 import com.meld.spotify.playback.PlayerQueueTarget
+import com.meld.plugins.PluginWindow
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.shared.db.MusicDatabase
 import kotlinx.coroutines.flow.map
@@ -46,4 +48,6 @@ val meldModule: Module =
         downloadedSongIds = { get<MusicDatabase>().dao().cachedAudioIdsByKind("DOWNLOAD").map { it.toSet() } },
         localFiles = { AndroidLocalFiles(androidContext()) },
         localCoverFiles = { AndroidLocalCoverFiles(androidContext()) },
-    )
+    ).apply {
+        single { PluginWindow { url, onDismiss -> AndroidPluginWindow(url, onDismiss) } }
+    }

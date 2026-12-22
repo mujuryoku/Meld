@@ -1,10 +1,12 @@
 package com.meld.desktop
 
 import com.meld.desktop.local.DesktopLocalFiles
+import com.meld.desktop.plugins.DesktopPluginWindow
 import com.meld.spotify.download.SongDownloads
 import com.meld.spotify.meldModule
 import com.meld.spotify.playback.PlayerQueueTarget
 import com.meld.spotify.playback.indicesOf
+import com.meld.plugins.PluginWindow
 import com.metrolist.desktop.storage.DownloadManager
 import com.metrolist.desktop.storage.DownloadState
 import kotlinx.coroutines.flow.map
@@ -44,4 +46,6 @@ val meldModule: Module =
             DownloadManager.downloadStates.map { states -> states.filterValues { it == DownloadState.DOWNLOADED }.keys }
         },
         localFiles = { DesktopLocalFiles.shared },
-    )
+    ).apply {
+        single { PluginWindow { url, onDismiss -> DesktopPluginWindow(url, onDismiss) } }
+    }

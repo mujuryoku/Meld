@@ -439,6 +439,9 @@ class Settings(
     // The Spotify lists kept downloaded, one "TYPE:id" per line.
     var meldSpotifyKeptDownloads by preference("")
 
+    // The plugins the user added, as JSON.
+    var meldPlugins by preference("[]")
+
     private var storedAppLanguage by preference(AppLanguageKey, "SYSTEM")
     var appLanguage: String
         get() = canonicalAppLanguageTag(storedAppLanguage)

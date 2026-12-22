@@ -172,4 +172,12 @@
     <string name="meld_auto_order_description">Faites glisser Titres likés et vos playlists dans l'ordre où la voiture doit les afficher. Les nouvelles playlists vont à la fin.</string>
     <string name="meld_liked_order_report">Copier un rapport sur l'ordre des titres likés</string>
     <string name="meld_liked_order_report_description">Pour signaler un problème dans l'ordre de vos titres likés. Il ne contient que des positions et des dates : aucun titre, artiste ou compte.</string>
+    <string name="meld_plugins">Extensions</string>
+    <string name="meld_plugins_overview">Ajouter des fonctions depuis un lien GitHub</string>
+    <string name="meld_plugins_add">Ajouter une extension</string>
+    <string name="meld_plugins_link">Lien GitHub</string>
+    <string name="meld_plugins_note">Une extension peut ajouter des lignes à l’accueil et ouvrir son site. Elle ne peut pas exécuter de code dans Meld. Pour la mettre à jour, ajoutez à nouveau son lien.</string>
+    <string name="meld_plugins_confirm">L’extension %1$s affiche du contenu de %2$s et ouvre ce site dans Meld. L’ajouter ?</string>
+    <string name="meld_plugins_failed">Aucune extension n’a pu être chargée depuis ce lien.</string>
+    <string name="meld_plugins_remove">Supprimer %1$s</string>
 </resources>

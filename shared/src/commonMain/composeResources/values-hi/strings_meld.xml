@@ -166,4 +166,12 @@
     <string name="meld_auto_order_description">पसंद किए गए गाने और अपनी प्लेलिस्ट को खींचकर उस क्रम में रखें जिसमें कार उन्हें दिखाए। नई प्लेलिस्ट सबसे नीचे जाती हैं।</string>
     <string name="meld_liked_order_report">पसंद किए गए गानों के क्रम की रिपोर्ट कॉपी करें</string>
     <string name="meld_liked_order_report_description">पसंद किए गए गानों के क्रम में गड़बड़ी की रिपोर्ट के लिए। इसमें केवल स्थान और तारीखें होती हैं: कोई गाना, कलाकार या खाता नहीं।</string>
+    <string name="meld_plugins">प्लगइन</string>
+    <string name="meld_plugins_overview">GitHub लिंक से सुविधाएँ जोड़ें</string>
+    <string name="meld_plugins_add">प्लगइन जोड़ें</string>
+    <string name="meld_plugins_link">GitHub लिंक</string>
+    <string name="meld_plugins_note">प्लगइन होम पर पंक्तियाँ जोड़ सकता है और अपनी वेबसाइट खोल सकता है। यह Meld में कोड नहीं चला सकता। अपडेट करने के लिए इसका लिंक फिर से जोड़ें।</string>
+    <string name="meld_plugins_confirm">प्लगइन %1$s, %2$s की सामग्री दिखाता है और उस साइट को Meld में खोलता है। इसे जोड़ें?</string>
+    <string name="meld_plugins_failed">इस लिंक से कोई प्लगइन लोड नहीं हो सका।</string>
+    <string name="meld_plugins_remove">%1$s हटाएँ</string>
 </resources>
