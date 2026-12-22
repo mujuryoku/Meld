@@ -10,6 +10,9 @@
 
 </div>
 
+> [!WARNING]
+> **Test build with plugin support.** This is an unofficial fork of [Meld](https://github.com/FrancescoGrazioso/Meld), made to try out plugins on **Android**. The plugin system is new and still being tested there. Everything else in this fork is **untested**, including the Windows, macOS, Linux and iOS versions. The plugin code is on the [`feat/plugins`](https://github.com/mujuryoku/Meld/tree/feat/plugins) branch. Do not report problems with this fork to Meld's developer.
+
 ## What is Meld?
 
 **Meld** brings your Spotify account and YouTube Music together in one player. Your Spotify library, home feed and search are in the app; the audio comes from YouTube Music.
