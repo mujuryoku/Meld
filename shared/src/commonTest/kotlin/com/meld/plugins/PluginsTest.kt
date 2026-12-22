@@ -37,6 +37,27 @@ class PluginsTest {
     }
 
     @Test
+    fun updatesAPluginOnlyWithinTheSiteTheUserAgreedTo() {
+        val added = InstalledPlugin("o/r", assertNotNull(parsePluginManifest(manifest())), enabled = false)
+        val newer = assertNotNull(parsePluginManifest(manifest(feed = "https://www.example.com/other.xml")))
+        assertEquals(added.copy(manifest = newer), added.updatedTo(newer))
+        val elsewhere = assertNotNull(parsePluginManifest(manifest(site = "https://evil.com/", feed = "https://evil.com/feed.xml")))
+        assertEquals(added, added.updatedTo(elsewhere))
+        // As the first test build stored it, without a branch.
+        val stored = """[{"source":"o/r","manifest":${manifest()}}]"""
+        assertEquals("HEAD", pluginJson.decodeFromString<List<InstalledPlugin>>(stored).single().ref)
+    }
+
+    @Test
+    fun looksUpATrackerTitleAsTheSongIsNamed() {
+        fun query(title: String) = PluginFeedItem("1", title, "Artist", "", "").toMatchQuery().title
+        assertEquals("SLS", query("SLS [V2]"))
+        assertEquals("PURPLE HEART", query("PURPLE HEART [V8-9]"))
+        assertEquals("opps", query("opps*"))
+        assertEquals("*", query("*"))
+    }
+
+    @Test
     fun readsAFeedAndDropsItemsOfOtherSites() {
         val xml =
             """

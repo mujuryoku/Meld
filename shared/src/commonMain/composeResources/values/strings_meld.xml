@@ -204,7 +204,7 @@
     <!-- Translators: Label of the field for the address of a plugin on GitHub. -->
     <string name="meld_plugins_link">GitHub link</string>
     <!-- Translators: Shown below the field for a plugin's address. -->
-    <string name="meld_plugins_note">A plugin can add rows to Home and open its website. It cannot run code in Meld. To update one, add its link again.</string>
+    <string name="meld_plugins_note">A plugin can add rows to Home and open its website. It cannot run code in Meld. It updates by itself when its repository changes.</string>
     <!-- Translators: Asked before a plugin is added. %1$s is the plugin's GitHub repository, %2$s is a website. -->
     <string name="meld_plugins_confirm">The plugin %1$s shows content from %2$s and opens that site inside Meld. Add it?</string>
     <!-- Translators: Shown when the pasted link did not lead to a plugin. -->

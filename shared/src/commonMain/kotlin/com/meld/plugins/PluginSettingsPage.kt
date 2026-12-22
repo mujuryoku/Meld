@@ -13,6 +13,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,6 +48,7 @@ import org.jetbrains.compose.resources.stringResource
 @NonRestartableComposable
 internal fun SettingsUiRegistryBuilder.pluginsPage(): SettingsPageId {
     val installed = Plugins.installed
+    LaunchedEffect(Unit) { Plugins.update(now = true) }
     page(
         id = SettingsPageId.PLUGINS,
         title = stringResource(Res.string.meld_plugins),

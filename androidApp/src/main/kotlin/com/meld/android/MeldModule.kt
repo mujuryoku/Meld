@@ -9,6 +9,7 @@ import com.meld.android.plugins.AndroidPluginWindow
 import com.meld.spotify.download.SongDownloads
 import com.meld.spotify.meldModule
 import com.meld.spotify.playback.PlayerQueueTarget
+import com.meld.plugins.PluginPlayer
 import com.meld.plugins.PluginWindow
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.shared.db.MusicDatabase
@@ -50,4 +51,5 @@ val meldModule: Module =
         localCoverFiles = { AndroidLocalCoverFiles(androidContext()) },
     ).apply {
         single { PluginWindow { url, onDismiss -> AndroidPluginWindow(url, onDismiss) } }
+        single { PluginPlayer { song -> get<PlayerConnection>().playQueue(listOf(song), queueTitle = song.title) } }
     }

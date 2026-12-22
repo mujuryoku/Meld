@@ -176,7 +176,7 @@
     <string name="meld_plugins_overview">Ajouter des fonctions depuis un lien GitHub</string>
     <string name="meld_plugins_add">Ajouter une extension</string>
     <string name="meld_plugins_link">Lien GitHub</string>
-    <string name="meld_plugins_note">Une extension peut ajouter des lignes à l’accueil et ouvrir son site. Elle ne peut pas exécuter de code dans Meld. Pour la mettre à jour, ajoutez à nouveau son lien.</string>
+    <string name="meld_plugins_note">Une extension peut ajouter des lignes à l’accueil et ouvrir son site. Elle ne peut pas exécuter de code dans Meld. Elle se met à jour seule quand son dépôt change.</string>
     <string name="meld_plugins_confirm">L’extension %1$s affiche du contenu de %2$s et ouvre ce site dans Meld. L’ajouter ?</string>
     <string name="meld_plugins_failed">Aucune extension n’a pu être chargée depuis ce lien.</string>
     <string name="meld_plugins_remove">Supprimer %1$s</string>

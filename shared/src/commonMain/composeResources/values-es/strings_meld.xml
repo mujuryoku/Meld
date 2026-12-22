@@ -176,7 +176,7 @@
     <string name="meld_plugins_overview">Añade funciones desde un enlace de GitHub</string>
     <string name="meld_plugins_add">Añadir un complemento</string>
     <string name="meld_plugins_link">Enlace de GitHub</string>
-    <string name="meld_plugins_note">Un complemento puede añadir filas a Inicio y abrir su sitio web. No puede ejecutar código en Meld. Para actualizarlo, añade su enlace de nuevo.</string>
+    <string name="meld_plugins_note">Un complemento puede añadir filas a Inicio y abrir su sitio web. No puede ejecutar código en Meld. Se actualiza solo cuando cambia su repositorio.</string>
     <string name="meld_plugins_confirm">El complemento %1$s muestra contenido de %2$s y abre ese sitio dentro de Meld. ¿Añadirlo?</string>
     <string name="meld_plugins_failed">No se pudo cargar ningún complemento desde este enlace.</string>
     <string name="meld_plugins_remove">Quitar %1$s</string>

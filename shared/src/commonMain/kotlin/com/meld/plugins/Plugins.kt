@@ -20,6 +20,7 @@ private const val MAX_MANIFEST_BYTES = 64 * 1024
 private const val MAX_FEED_BYTES = 1024 * 1024
 private const val MAX_FEED_ITEMS = 100
 private val feedAge = 1.hours
+private val updateAge = 1.hours
 
 private val http by lazy { createHttpClient() }
 
@@ -42,7 +43,7 @@ internal object Plugins {
     suspend fun find(link: String): InstalledPlugin? {
         val repository = parsePluginLink(link) ?: return null
         return try {
-            parsePluginManifest(fetch(repository.manifestUrl, MAX_MANIFEST_BYTES))?.let { InstalledPlugin(repository.source, it) }
+            parsePluginManifest(fetch(repository.manifestUrl, MAX_MANIFEST_BYTES))?.let { InstalledPlugin(repository.source, it, ref = repository.ref) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -51,7 +52,33 @@ internal object Plugins {
         }
     }
 
-    /** Adds [plugin]; one from the same repository is replaced, which is how a plugin is updated. */
+    private val updating = Mutex()
+    private var updatedAt: TimeSource.Monotonic.ValueTimeMark? = null
+
+    /** Brings every plugin to what its repository has now: at most once an hour, unless [now] is asked for. */
+    suspend fun update(now: Boolean = false) {
+        updating.withLock {
+            if (!now && updatedAt?.let { it.elapsedNow() < updateAge } == true) return
+            updatedAt = TimeSource.Monotonic.markNow()
+            installed.forEach { plugin ->
+                try {
+                    val text = fetch(PluginLink(plugin.source, plugin.ref).manifestUrl, MAX_MANIFEST_BYTES)
+                    val latest = parsePluginManifest(text) ?: return@forEach
+                    // Read again: the user may have changed the list while this was being fetched.
+                    val current = installed
+                    val updated = current.map { if (it.source == plugin.source) it.updatedTo(latest) else it }
+                    if (updated != current) save(updated)
+                } catch (e: CancellationException) {
+                    updatedAt = null
+                    throw e
+                } catch (e: Exception) {
+                    YtLogger.d("MeldPlugins", "A plugin could not be checked for an update: ${e.message}")
+                }
+            }
+        }
+    }
+
+    /** Adds [plugin]; one from the same repository is replaced. */
     fun add(plugin: InstalledPlugin) = save(installed.filterNot { it.source.equals(plugin.source, ignoreCase = true) } + plugin)
 
     fun remove(source: String) = save(installed.filterNot { it.source == source })

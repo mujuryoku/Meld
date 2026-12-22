@@ -33,21 +33,36 @@ internal data class PluginManifest(
     fun owns(url: String): Boolean = httpsHost(url)?.let { it == host || it.endsWith(".$host") } == true
 }
 
-/** An RSS feed shown as a row of Home. [page] is what the row's title opens. */
+/**
+ * An RSS feed shown as a row of Home. [page] is what the row's title opens. With [play] set to `youtube` its items
+ * are songs, by the artist in their category, that Meld can look for on YouTube. [album] is which part of an item's
+ * description names the album, counted from 0 between the " · ".
+ */
 @Serializable
 internal data class PluginFeed(
     val title: String,
     val url: String,
     val page: String? = null,
-)
+    val play: String? = null,
+    val album: Int? = null,
+) {
+    val playsFromYouTube: Boolean get() = play == "youtube"
+}
 
-/** A plugin the user added. [source] is its repository, `owner/name`. */
+/** A plugin the user added. [source] is its repository, `owner/name`, and [ref] the branch or tag it is read from. */
 @Serializable
 internal data class InstalledPlugin(
     val source: String,
     val manifest: PluginManifest,
     val enabled: Boolean = true,
-)
+    val ref: String = "HEAD",
+) {
+    /**
+     * This plugin with the manifest its repository has now. The user agreed to one site: a manifest for another is not
+     * taken, and the plugin stays as it is until it is added again.
+     */
+    fun updatedTo(latest: PluginManifest): InstalledPlugin = if (latest.host == manifest.host) copy(manifest = latest) else this
+}
 
 /** The host of an https address on a public name, or null: no other port, no sign-in in the address, no IP or local name. */
 internal fun httpsHost(url: String): String? {

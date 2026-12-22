@@ -6,6 +6,7 @@ import com.meld.spotify.download.SongDownloads
 import com.meld.spotify.meldModule
 import com.meld.spotify.playback.PlayerQueueTarget
 import com.meld.spotify.playback.indicesOf
+import com.meld.plugins.PluginPlayer
 import com.meld.plugins.PluginWindow
 import com.metrolist.desktop.storage.DownloadManager
 import com.metrolist.desktop.storage.DownloadState
@@ -48,4 +49,5 @@ val meldModule: Module =
         localFiles = { DesktopLocalFiles.shared },
     ).apply {
         single { PluginWindow { url, onDismiss -> DesktopPluginWindow(url, onDismiss) } }
+        single { PluginPlayer { song -> PlayerState.playTrack(song, listOf(song)) } }
     }

@@ -15,6 +15,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,11 +36,13 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.generated.resources.sign_in
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
 import com.metrolist.shared.ui.components.SectionTitle
+import com.metrolist.shared.ui.icons.MetrolistIcons
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.mp.KoinPlatform
@@ -73,6 +77,7 @@ private fun PluginRow(
     val state by remember(feed.url) { PluginFeeds.state(feed.url) }.collectAsState()
     val scope = rememberCoroutineScope()
     LaunchedEffect(feed.url) { PluginFeeds.load(plugin, feed.url) }
+    LaunchedEffect(Unit) { Plugins.update() }
 
     // A platform that gave no window opens the site in the browser.
     val window = remember { KoinPlatform.getKoinOrNull()?.getOrNull<PluginWindow>() }
@@ -80,6 +85,21 @@ private fun PluginRow(
     var page by rememberSaveable { mutableStateOf<String?>(null) }
     val open: (String) -> Unit = { url -> if (window != null) page = url else uriHandler.openUri(url) }
     page?.let { url -> window?.Show(url) { page = null } }
+
+    val player = remember { KoinPlatform.getKoinOrNull()?.getOrNull<PluginPlayer>() }.takeIf { feed.playsFromYouTube }
+    var searching by remember { mutableStateOf<String?>(null) }
+    val play: (PluginFeedItem) -> Unit = { item ->
+        searching = item.id
+        scope.launch {
+            try {
+                val song = findOnYouTube(item, feed)
+                // What YouTube does not have can still be heard on the site.
+                if (song != null) player?.play(song) else open(item.url)
+            } finally {
+                searching = null
+            }
+        }
+    }
 
     var category by rememberSaveable { mutableStateOf<String?>(null) }
     val categories = remember(state.items) { state.items.map { it.category }.filter(String::isNotEmpty).distinct() }
@@ -123,7 +143,14 @@ private fun PluginRow(
                     contentPadding = PaddingValues(horizontal = margin),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    items(shown, key = { it.id }) { item -> FeedCard(item) { open(item.url) } }
+                    items(shown, key = { it.id }) { item ->
+                        FeedCard(
+                            item = item,
+                            onPlay = if (player != null && item.category.isNotEmpty()) ({ play(item) }) else null,
+                            playEnabled = searching == null,
+                            onClick = { open(item.url) },
+                        )
+                    }
                 }
             }
         }
@@ -133,6 +160,8 @@ private fun PluginRow(
 @Composable
 private fun FeedCard(
     item: PluginFeedItem,
+    onPlay: (() -> Unit)?,
+    playEnabled: Boolean,
     onClick: () -> Unit,
 ) {
     Surface(
@@ -141,22 +170,29 @@ private fun FeedCard(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier.width(240.dp).height(116.dp),
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(item.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(
-                item.category,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                item.detail,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+        Row(Modifier.padding(12.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(item.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    item.category,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    item.detail,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (onPlay != null) {
+                IconButton(onClick = onPlay, enabled = playEnabled) {
+                    Icon(MetrolistIcons.Default.PlayArrow, contentDescription = stringResource(Res.string.play))
+                }
+            }
         }
     }
 }

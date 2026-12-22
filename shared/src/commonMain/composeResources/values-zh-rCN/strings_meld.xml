@@ -164,7 +164,7 @@
     <string name="meld_plugins_overview">通过 GitHub 链接添加功能</string>
     <string name="meld_plugins_add">添加插件</string>
     <string name="meld_plugins_link">GitHub 链接</string>
-    <string name="meld_plugins_note">插件可以在首页添加内容行并打开其网站，但不能在 Meld 中运行代码。要更新插件，请重新添加其链接。</string>
+    <string name="meld_plugins_note">插件可以在首页添加内容行并打开其网站，但不能在 Meld 中运行代码。其仓库有变化时，插件会自动更新。</string>
     <string name="meld_plugins_confirm">插件 %1$s 会显示来自 %2$s 的内容，并在 Meld 中打开该网站。要添加吗？</string>
     <string name="meld_plugins_failed">无法从此链接加载插件。</string>
     <string name="meld_plugins_remove">移除 %1$s</string>

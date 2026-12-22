@@ -64,6 +64,8 @@ internal fun AndroidPluginWindow(
                     WebView(context).apply {
                         webView = this
                         CookieManager.getInstance().setAcceptCookie(true)
+                        // Cloudflare's captcha, which sites put before a sign-in, runs in a frame of its own site.
+                        CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                         settings.javaScriptEnabled = true
                         settings.domStorageEnabled = true
                         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
@@ -71,11 +73,12 @@ internal fun AndroidPluginWindow(
                         settings.allowContentAccess = false
                         webViewClient =
                             object : WebViewClient() {
-                                // A sign-in can pass through another site's page, but never leaves https.
+                                // A sign-in can pass through another site's page, but never leaves https. Frames are left alone:
+                                // the captcha needs its about:blank and about:srcdoc ones.
                                 override fun shouldOverrideUrlLoading(
                                     view: WebView,
                                     request: WebResourceRequest,
-                                ): Boolean = request.url.scheme != "https"
+                                ): Boolean = request.isForMainFrame && request.url.scheme != "https"
 
                                 override fun doUpdateVisitedHistory(
                                     view: WebView,

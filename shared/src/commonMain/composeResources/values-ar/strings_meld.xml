@@ -194,7 +194,7 @@
     <string name="meld_plugins_overview">أضف ميزات من رابط GitHub</string>
     <string name="meld_plugins_add">إضافة مكوّن إضافي</string>
     <string name="meld_plugins_link">رابط GitHub</string>
-    <string name="meld_plugins_note">يمكن للإضافة أن تضيف صفوفًا إلى الصفحة الرئيسية وأن تفتح موقعها. لا يمكنها تشغيل تعليمات برمجية في Meld. لتحديثها، أضف رابطها مرة أخرى.</string>
+    <string name="meld_plugins_note">يمكن للإضافة أن تضيف صفوفًا إلى الصفحة الرئيسية وأن تفتح موقعها. لا يمكنها تشغيل تعليمات برمجية في Meld. تُحدَّث تلقائيًا عند تغيّر مستودعها.</string>
     <string name="meld_plugins_confirm">تعرض الإضافة %1$s محتوى من %2$s وتفتح ذلك الموقع داخل Meld. هل تريد إضافتها؟</string>
     <string name="meld_plugins_failed">تعذّر تحميل أي إضافة من هذا الرابط.</string>
     <string name="meld_plugins_remove">إزالة %1$s</string>

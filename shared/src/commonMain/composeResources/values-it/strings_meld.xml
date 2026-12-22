@@ -176,7 +176,7 @@
     <string name="meld_plugins_overview">Aggiungi funzioni da un link GitHub</string>
     <string name="meld_plugins_add">Aggiungi un plugin</string>
     <string name="meld_plugins_link">Link GitHub</string>
-    <string name="meld_plugins_note">Un plugin può aggiungere righe alla Home e aprire il suo sito. Non può eseguire codice in Meld. Per aggiornarlo, aggiungi di nuovo il link.</string>
+    <string name="meld_plugins_note">Un plugin può aggiungere righe alla Home e aprire il suo sito. Non può eseguire codice in Meld. Si aggiorna da solo quando il suo repository cambia.</string>
     <string name="meld_plugins_confirm">Il plugin %1$s mostra contenuti di %2$s e apre quel sito dentro Meld. Aggiungerlo?</string>
     <string name="meld_plugins_failed">Nessun plugin caricato da questo link.</string>
     <string name="meld_plugins_remove">Rimuovi %1$s</string>
